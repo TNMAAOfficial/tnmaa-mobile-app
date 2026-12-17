@@ -1,0 +1,11 @@
+{
+  "name": "TNMAA Alumni App",
+  "short_name": "TNMAA",
+  "description": "Tarkwa NMTC Alumni Association — Uniting our past • Building our future",
+  "start_url": "/tnmaa-mobile-app/",
+  "scope": "/tnmaa-mobile-app/",
+  "display": "standalone",
+  "background_color": "#102746",
+  "theme_color": "#102746",
+  "orientation": "portrait-primary"
+}
