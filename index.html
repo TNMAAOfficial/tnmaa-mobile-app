@@ -366,10 +366,79 @@ footer strong {color:var(--navy)}
   font-size: 10px;
   margin-top: 13px;
 }
+#splashScreen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(145deg, #102746, #183b63);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  color: white;
+  text-align: center;
+  animation: splashFade 3.5s ease forwards;
+}
+
+#splashScreen img {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  padding: 8px;
+  animation: logoZoom 1.2s ease;
+}
+
+#splashScreen h1 {
+  color: #C9A34A;
+  font-size: 34px;
+  letter-spacing: 5px;
+  margin: 22px 0 5px;
+}
+
+#splashScreen p {
+  font-size: 14px;
+  margin: 5px 15px 20px;
+}
+
+.splash-line {
+  width: 90px;
+  height: 3px;
+  background: #C9A34A;
+  margin: 12px 0 20px;
+  border-radius: 5px;
+}
+
+#splashScreen small {
+  color: #ffffff;
+  font-size: 12px;
+}
+
+@keyframes logoZoom {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes splashFade {
+  0%, 75% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+  }
 </style>
 </head>
 
 <body>
+  <div id="splashScreen">
+  <img src="IMG-20261208-WA0022.jpg" alt="TNMAA Logo">
+
+  <h1>TNMAA</h1>
+
+  <p>Tarkwa NMTC Alumni Association</p>
+
+  <div class="splash-line"></div>
+
+  <small>Uniting our past • Building our future</small>
+  </div>
 
 <div class="topbar">
   <div class="brand">
