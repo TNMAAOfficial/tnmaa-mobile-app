@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102746">
+<title>TNMAA | Alumni App</title>
+
+<style>
+:root {
+  --navy:#102746;
+  --navy2:#183b63;
+  --gold:#C9A34A;
+  --cream:#fffaf0;
+  --white:#ffffff;
+  --muted:#758195;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family:Arial,sans-serif;
+  background:#f3f5f9;
+  color:var(--navy);
+  padding-bottom:90px;
+}
+
+a {text-decoration:none;color:inherit}
+
+.topbar {
+  padding:17px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:white;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo {
+  width:43px;height:43px;
+  background:var(--navy);
+  border:2px solid var(--gold);
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-weight:900;
+  font-size:14px;
+}
+
+.brand strong {font-size:15px}
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+.menu {
+  width:40px;height:40px;
+  border:0;border-radius:12px;
+  background:#f0f2f6;
+  color:var(--navy);
+  font-size:22px;
+}
+
+.hero {
+  margin:0;
+  padding:35px 23px 32px;
+  color:white;
+  background:
+    radial-gradient(circle at 90% 20%,#c9a34a50,transparent 30%),
+    linear-gradient(135deg,#102746,#183b63 65%,#102746);
+  border-radius:0 0 27px 27px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after {
+  content:"TNMAA";
+  position:absolute;
+  right:-12px;
+  bottom:-15px;
+  font-size:76px;
+  font-weight:900;
+  color:#ffffff0b;
+  letter-spacing:3px;
+}
+
+.eyebrow {
+  display:inline-block;
+  padding:7px 12px;
+  border:1px solid #c9a34a80;
+  color:#f2d99e;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:29px;
+  line-height:1.25;
+  margin:19px 0 10px;
+  max-width:310px;
+}
+
+.hero h1 span {color:#e5c77e}
+
+.hero p {
+  font-size:13px;
+  line-height:1.7;
+  color:#e0e7f0;
+  max-width:300px;
+}
+
+.tagline {
+  margin-top:18px;
+  color:#e8c979;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.hero-link {
+  display:inline-block;
+  margin-top:22px;
+  background:var(--gold);
+  color:var(--navy);
+  padding:13px 19px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.content {padding:23px 18px}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.section-heading h2 {font-size:19px}
+.section-heading small {font-size:11px;color:var(--muted)}
+
+.notice {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  background:white;
+  border:1px solid #eee7d8;
+  border-radius:13px;
+  margin-bottom:26px;
+}
+
+.notice-icon {
+  width:39px;height:39px;
+  display:grid;place-items:center;
+  background:#fff5dc;
+  border-radius:11px;
+  font-size:19px;
+}
+
+.notice strong {font-size:12px}
+.notice p {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.card {
+  background:white;
+  border:1px solid #e8ebf0;
+  border-radius:16px;
+  padding:17px 14px;
+  min-height:145px;
+  transition:transform .2s,box-shadow .2s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card:active {transform:scale(.97)}
+
+.card:after {
+  content:"";
+  position:absolute;
+  width:60px;height:60px;
+  right:-30px;bottom:-30px;
+  border-radius:50%;
+  background:#c9a34a16;
+}
+
+.card-icon {
+  height:43px;width:43px;
+  border-radius:13px;
+  display:grid;place-items:center;
+  font-size:22px;
+  background:#f8f2e5;
+  margin-bottom:14px;
+}
+
+.card h3 {
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+}
+
+.card .arrow {
+  position:absolute;
+  top:17px;right:13px;
+  color:var(--gold);
+  font-size:16px;
+}
+
+.feature {
+  margin-top:26px;
+  padding:21px;
+  background:linear-gradient(135deg,#102746,#21466d);
+  border-radius:17px;
+  color:white;
+}
+
+.feature small {
+  color:#e9cc85;
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:bold;
+}
+
+.feature h2 {
+  font-size:19px;
+  margin:12px 0 8px;
+}
+
+.feature p {
+  color:#e0e7f0;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.feature a {
+  display:inline-block;
+  margin-top:16px;
+  color:#f0d58f;
+  font-size:12px;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  padding:26px 15px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:2;
+}
+
+footer strong {color:var(--navy)}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:white;
+  display:flex;
+  justify-content:space-around;
+  padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid #e8ebf0;
+  box-shadow:0 -4px 18px #1027460a;
+  z-index:10;
+}
+
+.bottom-nav a {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.bottom-nav span {font-size:19px}
+.bottom-nav .active {color:var(--gold);font-weight:bold}
+
+@media(min-width:650px) {
+  .hero {padding:55px 45px}
+  .content {max-width:850px;margin:auto}
+  .grid {grid-template-columns:repeat(3,1fr)}
+  .hero h1 {font-size:38px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">TN</div>
+    <div>
+      <strong>TNMAA ALUMNI</strong>
+      <small>Official Alumni Community</small>
+    </div>
+  </div>
+  <button class="menu" onclick="window.location.href='https://sites.google.com/view/tarkwa-nmtc-alumni/home'">☰</button>
+</div>
+
+<section class="hero">
+  <div class="eyebrow">✦ ONE ASSOCIATION. ONE FAMILY.</div>
+  <h1>Welcome to <span>TNMAA</span> Alumni</h1>
+  <p>
+    Your connection to a stronger alumni community.
+    Celebrate our achievements, reconnect with colleagues
+    and help build our shared future.
+  </p>
+  <div class="tagline">
+    Uniting our past • Building our future
+  </div>
+  <a class="hero-link" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+    EXPLORE OUR COMMUNITY →
+  </a>
+</section>
+
+<main class="content">
+
+  <div class="section-heading">
+    <h2>Welcome, Alumni!</h2>
+    <small>YOUR COMMUNITY</small>
+  </div>
+
+  <div class="notice">
+    <div class="notice-icon">✨</div>
+    <div>
+      <strong>Stay connected with TNMAA</strong>
+      <p>Your alumni community is just one tap away.</p>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Explore TNMAA</h2>
+    <small>7 SERVICES</small>
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+      <span class="arrow">↗</span>
+      <div class="card-icon">🏠</div>
+      <h3>Home</h3>
+      <p>Discover the association and its activities.</p>
+    </a>
+
+    <a class="card" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+      <span class="arrow">↗</span>
+      <div class="card-icon">🪪</div>
+      <h3>Verify Membership</h3>
+      <p>Check your alumni membership status.</p>
+    </a>
+
+    <a class="card" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+      <span class="arrow">↗</span>
+      <div class="card-icon">📝</div>
+      <h3>Join TNMAA</h3>
+      <p>Register and become part of our family.</p>
+    </a>
+
+    <a class="card" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+      <span class="arrow">↗</span>
+      <div class="card-icon">🤝</div>
+      <h3>Leadership & Welfare</h3>
+      <p>Meet our leaders and explore welfare services.</p>
+    </a>
+
+    <a class="card" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+      <span class="arrow">↗</span>
+      <div class="card-icon">📢</div>
+      <h3>News & Announcements</h3>
+      <p>Keep up with the latest association updates.</p>
+    </a>
+
+    <a class="card" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+      <span class="arrow">↗</span>
+      <div class="card-icon">🌟</div>
+      <h3>Alumni Spotlight</h3>
+      <p>Celebrate inspiring alumni achievements.</p>
+    </a>
+
+    <a class="card" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+      <span class="arrow">↗</span>
+      <div class="card-icon">📚</div>
+      <h3>Alumni Directory</h3>
+      <p>Stay connected with fellow graduates.</p>
+    </a>
+
+  </div>
+
+  <section class="feature">
+    <small>OUR SHARED PURPOSE</small>
+    <h2>One Association. One Family. One Future.</h2>
+    <p>
+      Together, we preserve our heritage, strengthen
+      professional connections and create opportunities
+      for generations of Tarkwa alumni.
+    </p>
+    <a href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+      VISIT OFFICIAL WEBSITE →
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <strong>TARKWA NMTC ALUMNI ASSOCIATION</strong><br>
+  Uniting our past • Building our future<br>
+  © 2026 TNMAA. All rights reserved.
+</footer>
+
+<nav class="bottom-nav">
+  <a class="active" href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+    <span>⌂</span>Home
+  </a>
+  <a href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+    <span>🪪</span>Membership
+  </a>
+  <a href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+    <span>📢</span>News
+  </a>
+  <a href="https://sites.google.com/view/tarkwa-nmtc-alumni/home">
+    <span>👥</span>Alumni
+  </a>
+</nav>
+
+</body>
+</html>
