@@ -601,19 +601,35 @@ footer strong {color:var(--navy)}
   });
 
   document.getElementById('installButton').addEventListener('click', async () => {
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone) {
+      alert('TNMAA is already installed! You are currently using the app.');
+      return;
+    }
+
     if (deferredInstallPrompt) {
       deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
+
+      const result = await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
+
+      if (result.outcome === 'accepted') {
+        alert('TNMAA installation accepted! Once installation finishes, tap OPEN or find TNMAA on your Home Screen to launch it.');
+      }
+      return;
+    }
+
+    if (isIOS) {
+      alert('INSTALL TNMAA ON IPHONE:\n\n1. Open this page in Safari.\n2. Tap the Share icon.\n3. Select Add to Home Screen.\n4. Tap Add.\n5. Return to your Home Screen and tap the TNMAA icon to launch your app.');
     } else {
-      alert('To install TNMAA, open your browser menu or Share menu and select "Add to Home Screen" or "Install App".');
+      alert('INSTALL TNMAA ON ANDROID:\n\n1. Open this page in Chrome.\n2. Tap the three-dot menu.\n3. Select Install app or Add to Home Screen.\n4. Confirm installation.\n5. Tap Open, or find TNMAA in your apps and launch it.');
     }
   });
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js');
-    });
   }
 </script>
 </body>
