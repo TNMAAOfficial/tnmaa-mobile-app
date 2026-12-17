@@ -307,6 +307,64 @@ footer strong {color:var(--navy)}
   .grid {grid-template-columns:repeat(3,1fr)}
   .hero h1 {font-size:38px}
 }
+.install-banner {
+  margin: 0 0 25px;
+  padding: 20px;
+  background: linear-gradient(135deg, #102746, #183b63);
+  border: 1px solid #C9A34A;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px #10274620;
+  text-align: center;
+}
+
+.install-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.install-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #C9A34A;
+  border-radius: 14px;
+  font-size: 25px;
+}
+
+.install-info h3 {
+  color: white;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.install-info p {
+  color: #e0e7f0;
+  font-size: 11px;
+}
+
+.install-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #C9A34A;
+  color: #102746;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.install-banner small {
+  display: block;
+  color: #e8c979;
+  font-size: 10px;
+  margin-top: 13px;
+}
 </style>
 </head>
 
@@ -341,6 +399,7 @@ footer strong {color:var(--navy)}
 
 <main class="content">
 
+  
   <div class="section-heading">
     <h2>Welcome, Alumni!</h2>
     <small>YOUR COMMUNITY</small>
@@ -354,6 +413,21 @@ footer strong {color:var(--navy)}
     </div>
   </div>
 
+  <div class="install-banner" id="installBanner">
+  <div class="install-info">
+    <div class="install-icon">📲</div>
+    <div>
+      <h3>Get the TNMAA App</h3>
+      <p>Your alumni community, one tap away.</p>
+    </div>
+  </div>
+
+  <button class="install-button" id="installButton">
+    ↓ INSTALL TNMAA NOW
+  </button>
+
+  <small>Uniting our past • Building our future</small>
+ </div>
   <div class="section-heading">
     <h2>Explore TNMAA</h2>
     <small>7 SERVICES</small>
